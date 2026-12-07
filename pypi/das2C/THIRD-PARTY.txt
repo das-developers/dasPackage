@@ -1,0 +1,47 @@
+Third party software in the das2C programs wheel
+=================================================
+
+The programs and libdas3.so come from das2C, the das stream library,
+https://github.com/das-developers/das2C, under the GNU Lesser General Public
+License version 2.1, see LICENSE.  They also contain code from the projects
+below.  Where a license file is named, it is in the LICENSES directory next
+to this file.  After "pip install" both are in site-packages, in the
+<package>-<version>.dist-info/licenses directory.
+
+
+In libdas3.so, so in every program
+---------------------------------
+
+das2C's library includes:
+
+  tomlc17, TOML parser by CK Tan        LICENSES/tomlc17.txt
+                                        https://github.com/cktan/tomlc17
+  json.h, JSON parser by Neil Henning   LICENSES/json.txt
+                                        https://github.com/sheredom/json.h
+  UTF-8 routines by Jeff Bezanson       LICENSES/utf8.txt
+  TT2000 time conversion from NASA CDF  LICENSES/cdf.txt
+
+These are linked into libdas3.so statically:
+
+  OpenSSL      https://www.openssl.org        LICENSES/openssl.txt
+  Expat        https://libexpat.github.io     LICENSES/expat.txt
+  FFTW         https://www.fftw.org           LICENSES/fftw3.txt
+
+FFTW is under the GNU General Public License, version 2 or later.  Since
+libdas3.so includes it, libdas3.so and the programs that use it are
+distributed under the terms of the GPL, which das2C's own license allows.
+The source code for all of das2C is at https://github.com/das-developers/das2C
+and the recipe that built this package is at
+https://github.com/das-developers/dasPackage
+
+zlib is not included; the programs use the system's.
+
+
+In single programs
+------------------
+
+das3_spice includes code from the NAIF SPICE Toolkit (CSPICE), see
+https://naif.jpl.nasa.gov/naif/rules.html for its terms.
+
+das3_cdf, das3_from_cdf and das2_from_cdf include code from the NASA CDF
+library, LICENSES/cdf.txt.

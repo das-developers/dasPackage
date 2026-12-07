@@ -3,7 +3,13 @@
 This is a utility repository containing downstream packaging recipies for das libraries 
 and related dependencies. Language dependend packaging such as [dub](https://code.dlang.org/) 
 for D or [wheels](https://packaging.python.org/en/latest/specifications/binary-distribution-format/) 
-for Python are outside the scope of this repository.
+for Python bindings are outside the scope of this repository, they live with the bindings.
+The one exception is the PyPI wheel of the das2C programs, which carries no Python at all;
+see below.
+
+## PyPI Package
+A wheel of the das2C command line programs, the ones a dasFlex server runs, so that
+`pip install` into a venv sets up a server.  See pypi/das2C/README.md.
 
 ## Anaconda Packages
 Example command lines.  First activate your version of anaconda or miniconda.
